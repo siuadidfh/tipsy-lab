@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#110d16">
+  <title>微醺 · 让夜晚慢半拍</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--background,#110d16); color:var(--foreground,#eee5eb); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    button { font:inherit; }
+    .haze { --p:0; position:relative; isolation:isolate; height:800px; min-width:300px; overflow:hidden; color:#eee5eb; background:#110d16; }
+    .haze:after { content:""; pointer-events:none; position:absolute; inset:0; background:radial-gradient(ellipse at center,transparent 35%,#110d1640 100%); z-index:1; }
+    .atmosphere { position:absolute; inset:0; background:radial-gradient(ellipse at 52% 58%,#7c254d1c,transparent 57%),radial-gradient(ellipse at 79% 12%,#76496c0f,transparent 48%); }
+    .halo-fallback { position:absolute; width:520px; height:470px; left:calc(50% - 260px); top:155px; border-radius:48% 52% 58% 42% / 58% 42% 58% 42%; border:32px solid transparent; background:linear-gradient(#110d16,#110d16) padding-box,conic-gradient(from 20deg,#a05a8c,#3b193b,#f2a285,#732c50,#27162e,#c17399) border-box; box-shadow:0 0 70px #b95b7e24,inset 0 0 40px #c65b7325; transform:rotate(-27deg) scaleY(.83); opacity:.8; filter:blur(1px); }
+    .has-webgl .halo-fallback { opacity:0; }
+    .art { position:absolute; inset:0; width:100%; height:100%; display:block; filter:blur(calc(.45px + var(--p) * .65px)); }
+    .masthead { position:absolute; z-index:5; top:38px; left:6%; right:6%; display:flex; justify-content:space-between; align-items:center; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand svg { width:26px; height:26px; color:#c3abbc; }
+    .brand strong { font-size:19px; letter-spacing:5px; font-weight:400; }
+    .brand span { font-size:6px; letter-spacing:2.7px; color:#887685; margin-left:4px; }
+    .masthead>span { font-size:9px; letter-spacing:2px; color:#92808f; }
+    .intro { position:absolute; z-index:3; top:307px; left:0; right:0; text-align:center; pointer-events:none; opacity:calc(1 - var(--p)); transform:translateY(calc(var(--p) * -13px)); transition:opacity .9s,transform 1.2s; }
+    h1 { font-weight:300; font-size:56px; letter-spacing:11px; line-height:1.6; margin:0 0 0 11px; color:#f1e8ed; text-shadow:0 2px 32px #160e1690; }
+    h1>span { display:block; color:#ccb2c4; }
+    .intro p { color:#97818e; font-size:10px; letter-spacing:2.1px; margin:22px 0 0; }
+    .surface { position:absolute; top:135px; bottom:120px; left:calc(50% - 330px); width:660px; z-index:4; cursor:grab; background:transparent; border:0; border-radius:50%; touch-action:none; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+    .surface:focus-visible { outline:1px solid #d5a6c146; outline-offset:6px; }
+    .dragging .surface { cursor:grabbing; }
+    .dragging .intro { transition:none; }
+    .invite { position:absolute; z-index:3; bottom:101px; left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:17px; color:#a08498; font-size:10px; letter-spacing:2px; pointer-events:none; opacity:calc(1 - var(--p)); transition:opacity .6s; }
+    .invite svg { width:52px; height:13px; color:#91677f; }
+    .arrival { position:absolute; z-index:3; top:335px; left:0; right:0; text-align:center; pointer-events:none; opacity:0; transform:translateY(15px); transition:opacity 1.2s .1s,transform 1.4s .1s; }
+    .arrival[hidden] { display:none; }
+    .arrival h2 { font-size:42px; font-weight:300; letter-spacing:9px; margin:0 0 24px 9px; color:#efe1eb; line-height:1.5; }
+    .arrival p { font-size:11px; letter-spacing:3px; color:#b199ad; line-height:2; }
+    .return { pointer-events:auto; margin:32px auto 0; background:transparent; border:0; border-bottom:1px solid #cfa1bf2b; display:block; padding:9px 0; font-size:9px; letter-spacing:2px; color:#8c7185; cursor:pointer; transition:color .2s; }
+    .return:hover { color:#dcc0d2; }
+    .return:focus-visible { outline:1px solid #b18b9d; outline-offset:6px; }
+    .arrived .arrival { opacity:1; transform:translateY(0); }
+    .arrived .surface { pointer-events:none; }
+    .foot { position:absolute; bottom:33px; left:6%; right:6%; z-index:5; display:flex; align-items:center; justify-content:space-between; color:#695a6b; font-size:6px; letter-spacing:2.6px; pointer-events:none; }
+    .foot span:last-child { display:flex; align-items:center; gap:9px; letter-spacing:1px; }
+    .foot i { display:block; width:3px; height:3px; border-radius:50%; background:#a0758d; box-shadow:0 0 10px #bd739a55; }
+    .sr-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    @media(min-width:1550px) { .haze { height:860px; } .intro { top:330px; } h1 { font-size:62px; } .arrival { top:360px; } .invite { bottom:110px; } }
+    @media(max-width:1050px) { .haze { height:740px; } .intro { top:285px; } h1 { font-size:50px; letter-spacing:9px; margin-left:9px; } .arrival { top:310px; } .arrival h2 { font-size:37px; } .surface { top:130px; bottom:112px; } .invite { bottom:90px; font-size:9px; } }
+    @media(max-width:760px) { .haze { height:690px; } .masthead { top:30px; } .brand strong { font-size:18px; } .brand svg { width:23px; } .brand span { font-size:5px; letter-spacing:1.6px; margin:0; } .masthead>span { font-size:7px; letter-spacing:1.4px; } .intro { top:266px; } h1 { font-size:44px; letter-spacing:8px; margin-left:8px; } .intro p { font-size:8px; letter-spacing:1.6px; margin-top:19px; } .surface { left:7%; width:86%; top:130px; bottom:120px; } .arrival { top:290px; } .arrival h2 { font-size:33px; letter-spacing:7px; } .arrival p { font-size:10px; letter-spacing:2px; } .invite { bottom:85px; font-size:8px; letter-spacing:1.8px; gap:14px; } .foot { font-size:5px; letter-spacing:1.8px; bottom:29px; } }
+    @media(max-width:520px) { .haze { height:720px; } .masthead { top:28px; left:7%; right:7%; } .brand { gap:10px; } .brand span { display:none; } .brand strong { font-size:19px; letter-spacing:5px; } .masthead>span { font-size:7px; letter-spacing:1px; } .intro { top:297px; } h1 { font-size:36px; letter-spacing:7px; line-height:1.65; margin-left:7px; } .intro p { font-size:8px; letter-spacing:1px; margin-top:20px; } .arrival { top:324px; } .arrival h2 { font-size:29px; letter-spacing:5px; margin-left:5px; } .arrival p { font-size:9px; letter-spacing:1px; } .invite { bottom:102px; font-size:8px; letter-spacing:1px; } .foot { bottom:28px; left:7%; right:7%; font-size:5px; letter-spacing:1px; } .surface { top:180px; bottom:143px; left:5%; width:90%; } .halo-fallback { width:350px; height:390px; left:calc(50% - 175px); top:195px; border-width:25px; } }
+    @media(prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="haze" aria-label="微醺，抽象动态视觉概念">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="halo-fallback" aria-hidden="true"></div>
+    <canvas class="art" aria-hidden="true"></canvas>
+    <header class="masthead">
+      <div class="brand"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M7 21C0 15 7 3 17 4s15 15 6 20S8 24 7 16s14-12 17-5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg><strong>微醺</strong><span>A LITTLE ELSEWHERE</span></div>
+      <span>今晚，不必太认真。</span>
+    </header>
+    <div class="intro"><h1>让夜晚，<span>慢半拍。</span></h1><p>一点游离，一点刚刚好。</p></div>
+    <button class="surface" type="button" aria-label="按住光晕，向旁边拖动进入微醺；也可按回车" aria-describedby="gesture-hint"></button>
+    <div class="invite" id="gesture-hint"><svg viewBox="0 0 52 13" fill="none" aria-hidden="true"><path d="M9 6.5h34M13 3 9 6.5l4 3.5M39 3l4 3.5-4 3.5" stroke="currentColor" stroke-width=".7" stroke-linecap="round"/></svg><span>按住光晕，向旁边轻拨</span></div>
+    <div class="arrival" hidden><h2>就停在，此刻。</h2><p>剩下的，等一会儿再说。</p><button class="return" type="button">回到日常 ↗</button></div>
+    <footer class="foot"><span>AFTER HOURS, OUT OF FOCUS.</span><span><i></i>随感觉流动</span></footer>
+    <span class="sr-status" role="status" aria-live="polite"></span>
+  </main>
+  <script>
+    (() => {
+      const root=document.querySelector('.haze');
+      const canvas=document.querySelector('.art');
+      const surface=document.querySelector('.surface');
+      const intro=document.querySelector('.intro');
+      const arrival=document.querySelector('.arrival');
+      const back=document.querySelector('.return');
+      const hint=document.querySelector('.invite span');
+      const status=document.querySelector('[role="status"]');
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+      let gl=null,program=null,uniforms={},raf=null,visible=true;
+      let time=0,lastTime=0,lastDraw=0,drag=0,targetDrag=0,entry=0,targetEntry=0;
+      let pointer=null,startX=0,startY=0,dx=0,dy=0,inside=false,focusTimer=null,hintTimer=null;
+      const vertex=`attribute vec2 position; void main(){gl_Position=vec4(position,0.,1.);}`;
+      const fragment=`
+        precision highp float;
+        uniform vec2 resolution;
+        uniform float time;
+        uniform float drag;
+        uniform float entry;
+        uniform float narrow;
+        mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
+        vec3 shapeSpace(vec3 p){
+          p/=1.0+entry*.11;
+          p.xy=rot(-.44+drag*.34+sin(time*.13)*.055)*p.xy;
+          p.yz=rot(.48+drag*.48+sin(time*.17)*.07)*p.yz;
+          p.xz=rot(-.29+sin(time*.11)*.08)*p.xz;
+          return p;
+        }
+        float map(vec3 p){
+          p=shapeSpace(p);
+          float a=atan(p.y,p.x);
+          float r=1.18+.18*sin(a*2.+time*.19)+.07*cos(a*3.-time*.14);
+          p.z+=.20*sin(a*2.+time*.16)+.06*cos(a*3.);
+          float thickness=.135+.035*(.5+.5*cos(a*3.+time*.12));
+          vec2 q=vec2((length(p.xy)-r)*1.2,p.z*.53);
+          return (length(q)-thickness)*.68;
+        }
+        vec3 normalAt(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+        float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        void main(){
+          vec2 screen=gl_FragCoord.xy/resolution;
+          vec2 uv=(gl_FragCoord.xy*2.-resolution)/resolution.y;
+          float scale=mix(1.23,1.77,narrow);
+          uv*=scale;
+          uv.y+=.05;
+          vec3 bg=vec3(.060,.044,.066);
+          float halo=exp(-dot(uv,uv)*.56);
+          bg+=vec3(.059,.010,.034)*halo;
+          bg+=vec3(.015,.008,.028)*exp(-length(uv-vec2(-1.,.7))*1.2);
+          vec3 ro=vec3(0.,0.,5.);
+          vec3 rd=normalize(vec3(uv,-3.6));
+          float t=2.5,closest=10.;
+          bool hit=false;
+          for(int i=0;i<70;i++){
+            vec3 p=ro+rd*t;
+            float distance=map(p);
+            closest=min(closest,abs(distance));
+            if(distance<.0013){hit=true;break;}
+            t+=max(distance,.002);
+            if(t>7.1)break;
+          }
+          vec3 color=bg;
+          if(hit){
+            vec3 p=ro+rd*t,n=normalAt(p),v=-rd;
+            vec3 q=shapeSpace(p);
+            float angle=atan(q.y,q.x);
+            vec3 light=normalize(vec3(-.5,.85,1.4));
+            vec3 side=normalize(vec3(1.1,-.6,.55));
+            float diffuse=max(dot(n,light),0.);
+            float sideLight=max(dot(n,side),0.);
+            float fresnel=pow(1.-max(dot(n,v),0.),2.4);
+            float sheen=pow(max(dot(n,normalize(light+v)),0.),70.);
+            float sheen2=pow(max(dot(n,normalize(side+v)),0.),32.);
+            float shift=.5+.5*sin(angle*2.+q.z*2.1+time*.07);
+            vec3 ruby=mix(vec3(.19,.016,.07),vec3(.27,.10,.24),shift);
+            vec3 cream=mix(vec3(1.,.55,.37),vec3(.79,.60,.88),shift);
+            color=ruby*(.24+diffuse*1.1)+cream*pow(sideLight,2.)*.23;
+            color+=cream*sheen*.95+vec3(.94,.43,.31)*sheen2*.60;
+            color+=mix(vec3(.54,.23,.36),vec3(.36,.26,.52),shift)*fresnel*.82;
+            float ribbon=pow(.5+.5*sin(angle*3.+q.z*7.2),8.);
+            color+=cream*ribbon*diffuse*.11;
+            color=mix(color,bg,.08);
+          }
+          float glow=exp(-closest*30.)*(1.-float(hit));
+          color+=vec3(.34,.07,.20)*glow*.20;
+          float vignette=1.-.17*dot(screen-.5,screen-.5);
+          color*=vignette;
+          color=pow(max(color,vec3(0.)),vec3(.88));
+          color+=(hash(gl_FragCoord.xy)-.5)*.012;
+          gl_FragColor=vec4(color,1.);
+        }`;
+
+      function compile(type,source){
+        const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);
+        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){gl.deleteShader(shader);return null;}return shader;
+      }
+      function init(){
+        try{
+          gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+          if(!gl)return;
+          const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);
+          if(!vs||!fs){gl=null;return;}
+          program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+          gl.deleteShader(vs);gl.deleteShader(fs);
+          if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl=null;return;}
+          gl.useProgram(program);
+          const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+          const position=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+          ['resolution','time','drag','entry','narrow'].forEach(key=>uniforms[key]=gl.getUniformLocation(program,key));
+          root.classList.add('has-webgl');resize();
+        }catch{gl=null;root.classList.remove('has-webgl');}
+      }
+      function resize(){
+        if(!gl)return;
+        const width=root.clientWidth,height=root.clientHeight;
+        const factor=Math.min(window.devicePixelRatio||1,1.25,Math.sqrt(900000/(width*height)));
+        canvas.width=Math.round(width*factor);canvas.height=Math.round(height*factor);
+        gl.viewport(0,0,canvas.width,canvas.height);
+        gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);
+        gl.uniform1f(uniforms.narrow,Math.max(0,Math.min(1,(700-width)/350)));
+        draw();
+      }
+      function draw(){
+        if(!gl)return;
+        gl.uniform1f(uniforms.time,reduce.matches?0:time);
+        gl.uniform1f(uniforms.drag,drag);gl.uniform1f(uniforms.entry,entry);
+        gl.drawArrays(gl.TRIANGLES,0,6);
+      }
+      function frame(now){
+        raf=null;
+        if(!visible||document.hidden)return;
+        if(!lastTime)lastTime=now;
+        const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
+        if(!reduce.matches)time+=dt;
+        const moving=Math.abs(drag-targetDrag)>.001||Math.abs(entry-targetEntry)>.001;
+        const ease=reduce.matches?1:1-Math.exp(-dt*4.5);
+        drag+=(targetDrag-drag)*ease;entry+=(targetEntry-entry)*ease;
+        if(now-lastDraw>32||reduce.matches){draw();lastDraw=now;}
+        if(!reduce.matches||moving)raf=requestAnimationFrame(frame);
+      }
+      function wake(){if(raf===null&&visible&&!document.hidden){lastTime=0;raf=requestAnimationFrame(frame);}}
+      function release(){const id=pointer;pointer=null;if(id!==null&&surface.hasPointerCapture?.(id))surface.releasePointerCapture(id);root.classList.remove('dragging');}
+      function enter(){
+        if(inside)return;
+        inside=true;release();clearTimeout(focusTimer);clearTimeout(hintTimer);
+        targetEntry=1;targetDrag=targetDrag<0?-1.5:1.5;
+        root.style.setProperty('--p',1);intro.setAttribute('aria-hidden','true');
+        surface.tabIndex=-1;surface.setAttribute('aria-hidden','true');
+        document.querySelector('.invite').setAttribute('aria-hidden','true');
+        arrival.hidden=false;void arrival.offsetWidth;root.classList.add('arrived');
+        status.textContent='进入微醺。就停在，此刻。';
+        focusTimer=setTimeout(()=>back.focus({preventScroll:true}),reduce.matches?0:650);wake();
+      }
+      function reset(){
+        inside=false;clearTimeout(focusTimer);targetEntry=0;targetDrag=0;
+        root.classList.remove('arrived');root.style.setProperty('--p',0);arrival.hidden=true;
+        intro.removeAttribute('aria-hidden');surface.removeAttribute('aria-hidden');surface.tabIndex=0;
+        document.querySelector('.invite').removeAttribute('aria-hidden');hint.textContent='按住光晕，向旁边轻拨';
+        status.textContent='已回到日常。';surface.focus({preventScroll:true});wake();
+      }
+      surface.addEventListener('pointerdown',event=>{
+        if(inside||pointer!==null||event.button!==0)return;
+        event.preventDefault();pointer=event.pointerId;startX=event.clientX;startY=event.clientY;dx=dy=0;
+        surface.setPointerCapture(pointer);root.classList.add('dragging');wake();
+      });
+      surface.addEventListener('pointermove',event=>{
+        if(event.pointerId!==pointer)return;
+        dx=event.clientX-startX;dy=event.clientY-startY;
+        const threshold=Math.min(140,root.clientWidth*.22);
+        const progress=Math.min(Math.abs(dx)/threshold,1);
+        targetDrag=Math.max(-2,Math.min(2,dx/threshold));targetEntry=progress*.35;
+        root.style.setProperty('--p',progress*.66);wake();
+      });
+      surface.addEventListener('pointerup',event=>{
+        if(event.pointerId!==pointer)return;
+        const threshold=Math.min(140,root.clientWidth*.22);
+        if(Math.abs(dx)>=threshold*.75)enter();
+        else{
+          release();targetDrag=0;targetEntry=0;root.style.setProperty('--p',0);wake();
+          if(Math.abs(dx)<8&&Math.abs(dy)<8){hint.textContent='按住，往任一侧拨动';clearTimeout(hintTimer);hintTimer=setTimeout(()=>{hint.textContent='按住光晕，向旁边轻拨';},2500);}
+        }
+      });
+      function cancel(event){if(event.pointerId!==pointer)return;release();targetDrag=0;targetEntry=0;root.style.setProperty('--p',0);wake();}
+      surface.addEventListener('pointercancel',cancel);surface.addEventListener('lostpointercapture',cancel);
+      surface.addEventListener('keydown',event=>{if(['Enter',' ','ArrowRight','ArrowLeft'].includes(event.key)){event.preventDefault();targetDrag=event.key==='ArrowLeft'?-1:1;enter();}});
+      back.addEventListener('click',reset);
+      document.addEventListener('visibilitychange',wake);
+      window.addEventListener('resize',()=>{resize();wake();});
+      reduce.addEventListener('change',()=>{draw();wake();});
+      canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();gl=null;root.classList.remove('has-webgl');});
+      canvas.addEventListener('webglcontextrestored',()=>{init();wake();});
+      if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)wake();}).observe(root);
+      window.addEventListener('pagehide',()=>{if(raf!==null)cancelAnimationFrame(raf);clearTimeout(focusTimer);clearTimeout(hintTimer);});
+      init();wake();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "tipsy-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:ui": "node scripts/test-blind-app.mjs",
+    "test:ui:legacy": "node scripts/test-tipsy-lab.mjs",
+    "test:recipes": "node scripts/test-recipes.mjs",
+    "render:recipes": "node scripts/render-recipe-images.mjs",
+    "export:blind": "npm run build && node scripts/export-full-blind.mjs",
+    "test:bar": "node scripts/test-bar.mjs",
+    "test:studio": "node scripts/test-studio.mjs",
+    "test:menu": "node scripts/test-menu.mjs",
+    "export:guide": "node scripts/export-store-guide.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "puppeteer-core": "^26.3.0",
+    "vite": "^6.1.0"
+  }
+}

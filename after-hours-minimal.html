@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11100d">
+  <title>微醺 · 今夜，慢慢喝</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background, #11100d); color: var(--foreground, #ece4d6); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    button { font: inherit; }
+    .bar-visual { position: relative; isolation: isolate; overflow: hidden; background: #11100d; color: #ece4d6; height: 780px; min-width: 300px; }
+    .bar-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 57%; z-index: -3; }
+    .bar-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, #10110ee8 0%, #10110eb8 22%, #10110e38 53%, #10110e00 77%), linear-gradient(0deg, #11110fed 0%, #11110f00 30%, #11110f00 75%, #11110f88 100%); }
+    .bar-header { position: absolute; top: 42px; left: 6.6%; right: 6.6%; display: flex; align-items: center; justify-content: space-between; }
+    .bar-brand { display: flex; align-items: center; gap: 17px; }
+    .bar-brand strong { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 29px; letter-spacing: 7px; font-weight: 500; }
+    .bar-brand small { font-size: 7px; letter-spacing: 2.6px; color: #aaa18f; }
+    .bar-place { font-size: 9px; letter-spacing: 3px; color: #baae96; }
+    .bar-copy { position: absolute; left: 9%; top: 235px; }
+    .bar-copy h1 { font-family: "Songti SC", "STSong", "SimSun", serif; font-weight: 400; font-size: 77px; line-height: 1.35; letter-spacing: 7px; margin: 0; text-wrap: nowrap; }
+    .bar-copy h1 span { color: #d1b38f; }
+    .bar-copy p { font-size: 12px; letter-spacing: 2px; line-height: 2; color: #ada390; margin: 27px 0 0; }
+    .bar-entry { display: inline-flex; align-items: center; justify-content: space-between; width: 151px; height: 49px; margin-top: 38px; padding: 0 21px; background: #b4845c; color: #191810; border: 1px solid #c1946c; font-size: 12px; letter-spacing: 3px; cursor: default; transition: background .25s, transform .25s; }
+    .bar-entry svg { width: 17px; height: 17px; }
+    .bar-entry:hover { background: #c99e74; transform: translateY(-2px); }
+    .bar-entry:focus-visible { outline: 2px solid #eadbc2; outline-offset: 5px; }
+    .bar-footer { position: absolute; bottom: 40px; left: 6.6%; right: 6.6%; display: flex; align-items: end; justify-content: space-between; color: #aaa18b; }
+    .bar-motto { font: italic 13px Georgia, serif; color: #8c8575; letter-spacing: .3px; }
+    .bar-drink { display: flex; align-items: baseline; gap: 17px; }
+    .bar-drink strong { font: italic 28px Georgia, serif; color: #d1b995; font-weight: 400; }
+    .bar-drink span { font-size: 8px; color: #a79a81; letter-spacing: 1.5px; }
+    @media (min-width: 1600px) {
+      .bar-visual { height: 880px; }
+      .bar-copy { top: 263px; }
+      .bar-copy h1 { font-size: 89px; }
+      .bar-copy p { margin-top: 32px; font-size: 13px; }
+      .bar-entry { margin-top: 42px; width: 165px; height: 51px; }
+    }
+    @media (max-width: 1050px) {
+      .bar-visual { height: 700px; }
+      .bar-header { top: 33px; left: 6%; right: 6%; }
+      .bar-copy { left: 7.5%; top: 212px; }
+      .bar-copy h1 { font-size: 65px; letter-spacing: 5px; }
+      .bar-copy p { font-size: 10px; margin-top: 25px; letter-spacing: 1.5px; }
+      .bar-entry { margin-top: 34px; width: 138px; height: 45px; font-size: 11px; }
+      .bar-footer { left: 6%; right: 6%; bottom: 34px; }
+      .bar-brand strong { font-size: 27px; }
+      .bar-brand small { font-size: 6px; letter-spacing: 2px; }
+      .bar-drink strong { font-size: 25px; }
+      .bar-drink span { font-size: 7px; }
+      .bar-motto { font-size: 11px; }
+    }
+    @media (max-width: 760px) {
+      .bar-visual { height: 650px; }
+      .bar-photo { object-position: 61% center; }
+      .bar-copy { top: 200px; }
+      .bar-copy h1 { font-size: 56px; letter-spacing: 3px; }
+      .bar-brand strong { font-size: 25px; letter-spacing: 5px; }
+      .bar-brand small { font-size: 5px; letter-spacing: 1.6px; }
+      .bar-brand { gap: 12px; }
+      .bar-place { font-size: 7px; letter-spacing: 2px; }
+      .bar-drink { gap: 11px; }
+      .bar-drink strong { font-size: 23px; }
+      .bar-drink span { font-size: 6px; letter-spacing: 1px; }
+    }
+    @media (max-width: 520px) {
+      .bar-visual { height: 700px; }
+      .bar-header { top: 28px; left: 7%; right: 7%; }
+      .bar-brand { align-items: start; flex-direction: column; gap: 8px; }
+      .bar-brand strong { font-size: 25px; letter-spacing: 6px; }
+      .bar-brand small { font-size: 5px; letter-spacing: 2.4px; }
+      .bar-place { font-size: 7px; letter-spacing: 2px; align-self: start; margin-top: 8px; }
+      .bar-photo { object-fit: cover; width: 100%; height: 100%; object-position: 70% center; }
+      .bar-shade { background: linear-gradient(90deg, #10100ecc, #10100e4d 66%, #10100e05), linear-gradient(0deg, #11110fe6 0%, #11110f00 35%, #11110f33 75%, #11110fa6 100%); }
+      .bar-copy { left: 8%; top: 174px; }
+      .bar-copy h1 { font-size: 53px; line-height: 1.38; letter-spacing: 4px; }
+      .bar-copy p { margin-top: 25px; font-size: 10px; letter-spacing: 1.2px; }
+      .bar-entry { margin-top: 32px; width: 135px; height: 45px; font-size: 11px; }
+      .bar-footer { bottom: 29px; left: 7%; right: 7%; }
+      .bar-motto { font-size: 9px; width: 100px; line-height: 1.7; }
+      .bar-drink { flex-direction: column; gap: 7px; align-items: end; }
+      .bar-drink strong { font-size: 25px; }
+      .bar-drink span { font-size: 6px; letter-spacing: 1.2px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="bar-visual" aria-label="微醺小酒馆极简首页视觉稿">
+    <img class="bar-photo" src="/images/after-hours-hero.png" alt="暗木吧台上的内格罗尼，琥珀光照亮冰块和橙皮">
+    <div class="bar-shade" aria-hidden="true"></div>
+    <header class="bar-header">
+      <div class="bar-brand"><strong>微醺</strong><small>AFTER HOURS</small></div>
+      <span class="bar-place">深夜小酒馆</span>
+    </header>
+    <div class="bar-copy">
+      <h1>夜还长。<br><span>慢慢喝。</span></h1>
+      <p>一杯好酒，一点自己的时间。</p>
+      <button class="bar-entry" type="button" aria-label="入座（视觉稿按钮）">入座<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <footer class="bar-footer">
+      <span class="bar-motto">A little less. A little slower.</span>
+      <div class="bar-drink"><strong>Negroni</strong><span>苦甜 · 草本 · 柑橘</span></div>
+    </footer>
+  </main>
+</body>
+</html>

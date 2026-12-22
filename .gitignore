@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-nightbar/
+.DS_Store
+*.local
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+.openai/
+*.log

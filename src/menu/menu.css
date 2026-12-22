@@ -1,0 +1,94 @@
+/* The drinks stay in a single, scannable list. The second line doubles as the shopping list. */
+body:has(.blind-app) {min-width:0;}
+.bh-header-tools button {font-size:12px; letter-spacing:.2px; min-height:40px; padding:6px 0;}
+.bh-header-tools .bh-store-shortcut {color:var(--blue); font-weight:550;}
+.bh-header-tools .bh-store-shortcut:hover {color:var(--ink);}
+.bh-workspace-content:has(> .bh-library) {padding-top:clamp(24px, 4vh, 40px);}
+.bh-workspace .bh-subnav button, .bh-home-return {font-size:12px;}
+.bh-library .bh-page-intro {align-items:center; margin-bottom:24px;}
+.bh-library .bh-page-intro h1 {line-height:1.25; font-size:42px; margin:0; letter-spacing:-1.5px;}
+.bh-library .bh-page-intro > div > p:last-child {font-size:14px; margin-top:9px; line-height:1.5; letter-spacing:0; color:#535a58;}
+.bh-library .bh-page-count {font-size:27px; color:var(--blue); font-variant-numeric:tabular-nums;}
+.bh-library .bh-page-count small {font-size:13px; margin-left:1px; color:var(--ink); display:inline;}
+.bh-library .bh-search {height:54px; gap:13px; border:1px solid #d2d6d1; background:#fbfcf9; border-radius:9px; padding-inline:17px;}
+.bh-library .bh-search:focus-within {border-color:var(--blue); box-shadow:0 0 0 1px var(--blue);}
+.blind-app .bh-search input:focus-visible {outline:0;}
+.bh-library .bh-search input {font-size:15px; height:100%; padding:0;}
+.bh-library .bh-search input::placeholder {color:#777e79;}
+.bh-library .bh-search kbd {font-size:11px; color:#696f6a;}
+.bh-search .menu-refine {display:none;}
+.menu-reset {border:0; background:none; font-size:12px;}
+.bh-select-filters .menu-reset {color:var(--blue);}
+.bh-library .bh-filters {margin:12px 0 16px; gap:12px;}
+.bh-library .bh-category-tabs {gap:clamp(14px,2.1vw,28px);}
+.bh-library .bh-category-tabs button {font-size:14px; line-height:1.5; padding:10px 0; border-bottom-width:2px; color:#5d6460; white-space:nowrap;}
+.bh-library .bh-category-tabs button:is(:hover,.active) {color:var(--blue);}
+.bh-library .bh-category-tabs button.active {font-weight:600;}
+.bh-library .bh-select-filters {gap:19px;}
+.bh-library .bh-select-filters select {font-size:12px; color:#575e59; padding:10px 21px 10px 0; border:0;}
+.bh-library .bh-drink-list {column-gap:clamp(26px,3.4vw,48px);}
+.bh-library .bh-drink-row {display:flex; align-items:center; gap:7px;}
+.bh-library .bh-drink-open {flex:1; width:auto; min-width:0; grid-template-columns:80px minmax(0,1fr) auto; gap:18px; min-height:0; padding:13px 0;}
+.bh-library .menu-photo {width:100%; height:auto; border-radius:10px; display:block;}
+.bh-library .bh-row-name {gap:5px; min-width:0;}
+.bh-library .bh-row-name strong {font-size:21px; font-weight:600; line-height:1.36; letter-spacing:-.45px;}
+.bh-library .bh-row-name small {color:#565f5c; text-transform:none; font-size:13px; line-height:1.5; letter-spacing:0;}
+.bh-library .bh-row-abv {font-size:12px; color:#666e69; font-variant-numeric:tabular-nums;}
+.bh-library .bh-row-favorite {position:static; padding:0; margin-right:-8px; display:grid; place-items:center; width:44px; height:48px; color:#565f5c; flex-shrink:0;}
+.bh-library .bh-row-favorite:is(.saved,:hover) {color:var(--blue);}
+.bh-library .bh-drink-open:hover strong {color:var(--blue);}
+.bh-recipe-ingredients .recipe-parts {color:var(--blue); display:inline-block; font-weight:530; margin-right:16px; font-size:.97em;}
+.bh-recipe-ingredients dd:has(.recipe-parts) {display:grid; grid-template-columns:auto 55px; text-align:right;}
+.bh-stock-item {min-width:0;}
+.bar-measure .measure-label .bar-parts {margin:0 8px 0 0; font-size:.67em; color:#5b615d;}
+@media(max-width:1030px) {
+  .bh-library .bh-drink-open {grid-template-columns:68px minmax(0,1fr) auto; gap:11px;}
+  .bh-library .bh-row-name strong {font-size:19px;}
+  .bh-library .bh-row-name small {font-size:12px;}
+  .bh-library .bh-row-abv {font-size:11px;}
+  .bh-library .bh-drink-row {gap:0;}
+}
+@media(max-width:830px) {
+  .bh-library .bh-filters {flex-wrap:wrap; gap:6px;}
+  .bh-library .bh-category-tabs {width:100%; justify-content:space-between; gap:7px;}
+  .bh-library .bh-select-filters {margin-left:0;}
+  .bh-library .bh-select-filters:not(.is-open), .bh-library .bh-search kbd {display:none;}
+  .bh-search .menu-refine {display:grid; place-items:center; height:42px; min-width:36px; margin-right:-6px;}
+  .bh-search .menu-refine[aria-expanded=true] {color:var(--blue);}
+  .bh-library .bh-drink-list {grid-template-columns:1fr;}
+  .bh-library .bh-drink-row:nth-child(2) {border-top:0;}
+  .bh-library .bh-drink-open {gap:14px; grid-template-columns:74px minmax(0,1fr) auto; padding:11px 0;}
+}
+@media(max-width:640px) {
+  .bh-masthead .bh-header-tools {gap:16px;}
+  .bh-header-tools button {gap:3px; font-size:11px;}
+  .bh-workspace .bh-subnav {gap:0; justify-content:space-between; padding-top:10px;}
+  .bh-workspace .bh-subnav button, .bh-home-return {font-size:11px;}
+  .bh-workspace .bh-workspace-header {min-height:68px;}
+  .bh-library .bh-page-intro {margin-bottom:17px; gap:6px; align-items:flex-start;}
+  .bh-library .bh-page-intro h1 {font-size:30px; letter-spacing:-1px;}
+  .bh-library .bh-page-intro > div > p:last-child {font-size:12px; margin-top:7px;}
+  .bh-library .bh-page-count {font-size:22px; margin-top:4px;}
+  .bh-library .bh-page-count small {font-size:12px;}
+  .bh-library .bh-search {height:48px; gap:8px; padding-inline:12px;}
+  .bh-library .bh-search input {font-size:16px;}
+  .bh-library .bh-search input::placeholder {font-size:12px;}
+  .bh-library .bh-filters {margin:8px 0 10px;}
+  .bh-library .bh-category-tabs button {font-size:12px;}
+  .bh-library .bh-drink-open {grid-template-columns:66px minmax(0,1fr) auto; gap:12px;}
+  .bh-library .bh-row-name strong {font-size:18px;}
+  .bh-library .bh-row-name small {font-size:11px; word-break:keep-all; overflow-wrap:anywhere;}
+  .bh-library .bh-row-abv {font-size:10px; grid-column:3;}
+  .bh-library .bh-row-favorite {margin-right:-11px;}
+  .bh-library .bh-row-favorite svg {width:17px;}
+}
+@media(max-width:374px) {
+  .bh-masthead .bh-brand span, .bh-library .bh-row-abv {display:none;}
+  .bh-library .bh-drink-open {grid-template-columns:61px minmax(0,1fr); gap:10px;}
+  .bh-library .bh-page-intro > div > p:last-child {font-size:11px;}
+  .bh-library .bh-category-tabs button {font-size:11px;}
+  .bh-library .bh-category-tabs {gap:5px;}
+  .bh-library .bh-search input::placeholder {font-size:11px;}
+  .bh-recipe-ingredients .recipe-parts {margin-right:6px;}
+  .bh-recipe-ingredients dd:has(.recipe-parts) {grid-template-columns:auto 48px;}
+}

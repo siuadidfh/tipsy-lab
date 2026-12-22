@@ -1,0 +1,167 @@
+/* During a recipe the bar owns the viewport. The menu and the blind pick
+   remain mounted outside it, with no duplicated toolbar or content card. */
+body:has(.bar-workspace) {min-width:0;}
+.blind-app .bar-workspace, .bar-workspace .bh-workspace-content {max-width:none;margin:0;padding:0;}
+.blind-app .mode-recipe > .lab-heading {display:none;}
+.lab-page { --accent:var(--blue,#354e3f); }
+.lab-page .immersive-mixer {
+  position:relative;isolation:isolate;overflow:hidden;min-height:0;
+  border:0;box-shadow:none;display:grid;grid-template-columns:minmax(0,1fr);
+  height:clamp(555px,75svh,820px);border-radius:10px;
+  color:var(--ink);background:linear-gradient(115deg,#f1f2ee 40%,#dfe6ef);
+  text-align:left;font-variant-numeric:tabular-nums;
+}
+.bar-workspace .immersive-mixer {height:100vh;height:100dvh;min-height:465px;border-radius:0;}
+.studio-canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;z-index:-1;}
+.immersive-mixer[data-fallback] .studio-canvas {visibility:hidden;}
+.studio-content {position:relative;display:grid;grid-template-columns:43% 57%;align-items:center;height:100%;min-height:0;}
+.studio-sr {position:absolute!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;white-space:nowrap!important;padding:0!important;border:0!important;}
+.studio-header {position:absolute;left:4.45%;right:4.45%;top:max(12px,3.7vh,env(safe-area-inset-top));display:flex;align-items:center;z-index:4;gap:16px;pointer-events:none;}
+.studio-header > * {pointer-events:auto;}
+.studio-options {display:flex;align-items:center;gap:7px;margin-left:auto;}
+.bar-switcher {position:relative;display:flex;align-items:center;min-height:44px;}
+.bar-switcher h1 {display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:17px;line-height:1.3;letter-spacing:-.35px;font-weight:600;}
+.bar-switcher h1 svg {stroke-width:1.55;}
+.bar-switcher select {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;}
+.bar-switcher:focus-within {outline:2px solid var(--accent);outline-offset:2px;}
+.bar-switcher:hover h1 {color:var(--accent);}
+.lab-page .studio-icon {position:relative;display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0;border-radius:50%;background:none;color:var(--ink);line-height:1;transition:background .17s;}
+.studio-icon svg {stroke-width:1.65;}
+.lab-page .studio-back {margin-left:-10px;}
+.lab-page .studio-icon:hover, .lab-page .studio-icon[aria-expanded=true] {background:#1721340b;}
+.studio-menu {position:relative;}
+.studio-popover {position:absolute;right:0;top:calc(100% + 9px);z-index:5;width:min(306px,88vw);padding:20px 19px 10px;border:1px solid #1112;border-radius:17px;background:#fcfcfafd;box-shadow:0 14px 42px #1a29451a;max-height:calc(100dvh - 100px);overflow-y:auto;}
+.studio-contents {display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-size:14px;margin:0 3px 11px;}
+.studio-contents span {font-size:13px;color:var(--accent);}
+.studio-popover p {margin:0 3px 10px;font-size:13px;line-height:1.72;}
+.studio-popover .studio-assist {padding-bottom:13px;border-bottom:1px solid #1c25321a;color:#575e64;}
+.studio-popover button {display:flex;align-items:center;gap:12px;width:100%;height:44px;padding:0 5px;font-size:14px;border-radius:7px;background:none;}
+.studio-popover button:hover:not(:disabled) {color:var(--accent);background:#1111;}
+.studio-popover button:disabled {opacity:.42;}
+.lab-page .immersive-stage {
+  grid-area:1/2;min-height:0;height:94%;width:97%;max-width:none;background:none;
+  border:0;border-radius:0;padding:0;user-select:none;-webkit-user-select:none;
+  position:relative;overflow:visible;
+}
+.bar-visual {position:absolute;inset:0;pointer-events:none;}
+.bar-visual svg.bar-art {filter:drop-shadow(1px 1px 0 #1f447348) drop-shadow(1px 6px 9px #41577539);}
+svg.bar-art {width:100%;height:100%;position:absolute;inset:0;display:block;overflow:visible;}
+.bar-surface {
+  position:absolute;z-index:2;inset:0;cursor:pointer;background:transparent;padding:0;
+  border:0;border-radius:4px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+}
+.bar-surface.gesture-surface {cursor:grab;touch-action:none;}
+.bar-surface.gesture-surface.engaged {cursor:grabbing;}
+.bar-surface.pour-surface, .bar-button {touch-action:none;}
+.bar-surface:disabled {cursor:default;}
+.studio-content .bar-surface:focus-visible {outline:1px dashed #294bec55;outline-offset:-7px;}
+.bar-surface.garnish-target::after {content:"";position:absolute;left:50%;top:42%;width:min(35vw,30vh);aspect-ratio:4;border:2px dashed #294bec99;transform:translate(-50%,-50%);border-radius:50%;}
+.lab-page .immersive-instructions {
+  grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;min-height:0;min-width:0;margin:0;padding:0 0 0 23%;background:transparent;
+}
+.studio-index {display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.7px;line-height:24px;color:#656b73;font-weight:450;}
+.studio-index b {font-weight:600;color:var(--accent);}
+.studio-index i, .measure-label i {font-style:normal;font-weight:300;color:#9a9fa5;}
+.physical-step-copy h2,.lab-page .bar-complete h2 {
+  margin:22px 0 0;font:inherit;font-size:clamp(39px,4.52vw,82px);line-height:1.17;
+  font-weight:650;letter-spacing:-.055em;text-wrap:balance;word-break:keep-all;
+}
+.physical-step-copy h2.long-title {font-size:clamp(25px,3.93vw,71px);}
+.measure-label {display:flex;align-items:baseline;margin-top:11px;font-size:clamp(38px,4.35vw,79px);font-weight:480;letter-spacing:-.058em;line-height:1.06;color:var(--accent);}
+.measure-label small {font-size:.48em;font-weight:450;letter-spacing:-.023em;margin-left:.29em;}
+.measure-label i {font-size:.66em;margin:0 .26em;color:#8993b8;}
+.bar-action-row, .lab-page .completion-exit-actions {display:flex;align-items:center;gap:14px;margin-top:clamp(36px,6.2vh,73px);}
+.lab-page .bar-button,.lab-page .skip-egg {
+  display:inline-flex;position:relative;align-items:center;justify-content:center;gap:10px;isolation:isolate;overflow:hidden;
+  min-height:57px;min-width:169px;padding:0 29px;border-radius:99px;color:#fff;background:var(--accent);font-weight:520;font-size:16px;line-height:1.3;
+  -webkit-touch-callout:none;user-select:none;-webkit-user-select:none;transition:transform .16s,background .16s;
+}
+.lab-page .bar-button::before {content:"";position:absolute;inset:0 auto 0 0;width:var(--filled,0);background:#0b1d95;z-index:-1;pointer-events:none;}
+.lab-page .bar-button.settled {cursor:default;}
+.lab-page .bar-button:active, .lab-page .bar-button.engaged {transform:scale(.977);}
+.lab-page .skip-egg {min-width:0;color:#575e61;font-size:14px;font-weight:400;padding:0 7px;background:none;}
+.lab-page .skip-egg:disabled {opacity:.4;}
+.lab-page .garnish-piece {cursor:grab;}
+.garnish-piece svg {pointer-events:none;}
+.garnish-drag {position:fixed;transform:translate(-50%,-50%);width:95px;height:95px;pointer-events:none;z-index:220;filter:drop-shadow(0 10px 9px #1114);}
+.lab-page .bar-complete {display:flex;flex-direction:column;align-items:flex-start;padding:0;text-align:left;justify-content:center;min-width:0;}
+.lab-page .bar-complete .studio-index {color:var(--accent);}
+.lab-page .bar-complete p {margin-top:19px;font-size:15px;color:#5d6266;line-height:1.5;}
+.lab-page .completion-exit-actions {width:auto;justify-content:start;padding:0;border:0;}
+.lab-page .favorite-drink {width:54px;height:54px;font-size:0;background:#20221f0b;}
+.lab-page .favorite-drink.saved {color:var(--accent);}
+.creator-stage .bar-sound {display:flex;align-items:center;gap:6px;height:42px;margin-left:auto;margin-right:12px;background:none;color:white;font-size:12px;}
+.creator-visual {position:relative;}
+.creator-visual .bar-surface {inset:5% 8%;}
+.creator-result-glass {position:relative;}
+.bh-practice-note {font-size:11px;line-height:1.6;color:#535954;margin-top:20px;}
+.bh-practice-note + .bh-start-recipe {margin-top:11px;}
+@media (hover:hover) {
+  .lab-page .bar-button:hover:not(:disabled) {background:#193bdb;}
+  .lab-page .skip-egg:hover:not(:disabled) {color:var(--accent);}
+}
+@media (pointer:coarse){.studio-assist span{display:none;}}
+@media (max-width:1100px){
+  .lab-page .immersive-instructions {padding-left:17%;}
+  .physical-step-copy h2, .lab-page .bar-complete h2 {font-size:clamp(33px,4.5vw,53px);}
+}
+@media (max-width:725px) and (orientation:portrait), (max-aspect-ratio: 5/6) {
+  .lab-page .immersive-mixer {height:clamp(550px,83svh,800px);}
+  .bar-workspace .immersive-mixer {min-height:510px;height:100vh;height:100dvh;}
+  .studio-header {top:max(env(safe-area-inset-top),12px);left:5%;right:4%;gap:5px;}
+  .bar-switcher h1 {gap:6px;font-size:16px;}
+  .studio-options {gap:0;}
+  .studio-options .studio-icon {width:40px;}
+  .studio-content {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(180px,29%,278px);padding:56px 0 max(7px,env(safe-area-inset-bottom));}
+  .lab-page .immersive-stage {grid-area:1/1;width:100%;height:100%;}
+  .lab-page .immersive-instructions {grid-area:2/1;padding:0 4% 0;align-items:center;text-align:center;}
+  .studio-index {font-size:12px;line-height:19px;gap:7px;justify-content:center;}
+  .physical-step-copy h2,.lab-page .bar-complete h2 {font-size:clamp(31px,8.7vw,49px);margin-top:8px;line-height:1.23;letter-spacing:-1.3px;}
+  .physical-step-copy h2.long-title {font-size:clamp(26px,8.6vw,45px);}
+  .measure-label,.measure-label:has(i) {font-size:clamp(27px,7.7vw,43px);margin-top:4px;}
+  .measure-label small {font-size:.6em;}
+  .bar-action-row,.lab-page .completion-exit-actions {margin-top:clamp(18px,3.5svh,34px);}
+  .lab-page .bar-button {min-height:53px;min-width:176px;font-size:16px;padding:0 24px;}
+  .lab-page .bar-complete {align-items:center;text-align:center;}
+  .lab-page .bar-complete p {font-size:13px;margin-top:9px;}
+  .lab-page .favorite-drink {height:49px;width:49px;}
+}
+@media (max-width:370px){
+  .studio-options .studio-icon {width:35px;}
+  .bar-switcher h1 {font-size:14px;}
+  .studio-header {left:4%;right:3%;gap:1px;}
+  .lab-page .bar-button {min-height:48px;min-width:153px;padding:0 21px;}
+  .bar-action-row,.lab-page .completion-exit-actions {gap:9px;margin-top:17px;}
+}
+@media (max-height:510px) and (orientation:landscape){
+  .bar-workspace .immersive-mixer {min-height:300px;}
+  .studio-header {top:6px;}
+  .lab-page .immersive-instructions {padding:35px 0 0 19%;}
+  .studio-index {font-size:11px;}
+  .physical-step-copy h2, .lab-page .bar-complete h2 {font-size:clamp(24px,4vw,36px);margin-top:4px;}
+  .measure-label, .measure-label:has(i) {font-size:29px;margin-top:4px;}
+  .bar-action-row, .lab-page .completion-exit-actions {margin-top:20px;gap:7px;}
+  .lab-page .bar-button {min-height:44px;min-width:135px;padding:0 17px;font-size:14px;}
+}
+.vessel-shaking { transition: transform 55ms linear; }
+.pour-tool { transition: transform .11s ease-out; }
+.liquid-stream path:last-of-type { animation: bar-stream .3s linear infinite; }
+.contact-ripple { transform-box: fill-box; transform-origin: center; animation: bar-ripple .48s ease-out infinite; }
+.ice-drop { animation: ice-arrive .32s ease-out; }
+.sugar-press { animation: press-sugar .24s ease-in-out; }
+.emptying { animation: empty-glass .6s ease-in-out; transform-origin: 50% 50%; }
+.fizz-bubbles circle { animation: fine-fizz 1.4s ease-in infinite; }
+.zest-spray { animation: mist .57s ease-out both; }
+.waiting-ice { animation: ice-hover 2s ease-in-out infinite; }
+@keyframes bar-stream { to { stroke-dashoffset: -30; } }
+@keyframes bar-ripple { from { opacity: .8; transform: scale(.25); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes ice-arrive { 0% { transform: translateY(-145px) rotate(-23deg); opacity: .25; } 61% { transform: translateY(4px); } 78% { transform: translateY(-6px); } 100% { transform: none; opacity: 1; } }
+@keyframes press-sugar { 45% { transform: translateY(32px); } }
+@keyframes empty-glass { 50% { transform: rotate(-96deg) translateY(-18px); } }
+@keyframes fine-fizz { from { transform: translateY(65px); opacity: 0; } 45% { opacity: .9; } to { transform: translateY(-95px); opacity: 0; } }
+@keyframes mist { from { transform: translateY(-10px) scale(.26); opacity: .4; } 47% { opacity: 1; } to { transform: translateY(55px) scale(1.1); opacity: 0; } }
+@keyframes ice-hover { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion:reduce) {
+  .lab-page *, .lab-page *::before, .lab-page *::after { animation:none !important; transition:none !important; }
+}

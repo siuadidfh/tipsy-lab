@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1f2ee">
+  <title>微醺 · 今晚喝什么？</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--background,#f1f2ee); color:var(--foreground,#20221f); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    button { font:inherit; }
+    button:focus-visible { outline:2px solid #294bec; outline-offset:7px; }
+    [hidden] { display:none!important; }
+    .evening { --paper:#f1f2ee; --ink:#20221f; --blue:#294bec; position:relative; isolation:isolate; min-width:300px; height:790px; overflow:hidden; border-radius:var(--radius,16px); color:var(--ink); background:var(--paper); }
+    .masthead { position:absolute; top:34px; left:6%; right:6%; display:flex; align-items:center; justify-content:space-between; z-index:3; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand strong { font-size:24px; font-weight:800; letter-spacing:-1px; }
+    .brand span { border-left:1px solid #c7cac3; padding-left:14px; font-size:8px; line-height:1.5; font-weight:600; letter-spacing:1.3px; }
+    .edition { color:#71756d; font-size:9px; letter-spacing:1.7px; }
+    .back { border:0; padding:10px 0 10px 14px; background:none; color:#555b51; font-size:11px; cursor:pointer; }
+    .back:hover { color:var(--blue); }
+    .entrance { position:absolute; inset:166px 7% auto; max-width:770px; margin:auto; animation:appear .5s ease both; }
+    .eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 25px; color:var(--blue); font-size:9px; font-weight:600; letter-spacing:2px; }
+    .eyebrow:before { content:""; width:6px; height:6px; background:currentColor; }
+    .entry-title { margin:0; font-weight:inherit; }
+    .entry-trigger { width:100%; border:0; padding:0; display:flex; align-items:flex-end; justify-content:space-between; gap:28px; color:var(--ink); background:none; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .entry-trigger .question { margin:0; font-size:112px; line-height:1.21; font-weight:650; letter-spacing:-7px; }
+    .entry-trigger .line { display:block; white-space:nowrap; }
+    .question-mark { display:inline-block; color:var(--blue); transform:rotate(-9deg); transform-origin:50% 75%; transition:transform .35s ease; }
+    .entry-action { flex:none; display:flex; flex-direction:column; align-items:center; gap:17px; padding-bottom:15px; }
+    .entry-arrow { display:grid; place-items:center; width:100px; height:100px; border-radius:50%; color:#fff; background:var(--blue); transition:transform .35s ease,background .2s; }
+    .entry-arrow svg { width:42px; height:42px; }
+    .entry-action>span:last-child { font-size:10px; letter-spacing:1px; white-space:nowrap; }
+    .entry-trigger:hover .entry-arrow { transform:rotate(-35deg); background:#1c3edb; }
+    .entry-trigger:hover .question-mark { transform:rotate(4deg); }
+    .entry-note { margin:30px 0 0 5px; font-size:13px; letter-spacing:1.5px; color:#6b7165; }
+    .entry-baseline { margin-top:52px; width:100%; height:1px; background:#cfd2ca; }
+    .blind-menu { position:absolute; inset:137px 6% auto; text-align:center; animation:appear .45s ease both; }
+    .blind-menu .eyebrow { justify-content:center; margin-bottom:17px; font-size:8px; letter-spacing:2px; }
+    .blind-menu h2 { margin:0; font-size:38px; line-height:1.35; letter-spacing:-1px; font-weight:650; }
+    .menu-note { margin:14px 0 0; color:#6b7165; font-size:11px; letter-spacing:1px; }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px; max-width:716px; margin:43px auto 0; perspective:1400px; }
+    .card { position:relative; display:block; height:283px; border:0; padding:0; background:none; text-align:left; cursor:pointer; color:var(--paper); transform:translateY(var(--lift,0)) rotate(var(--tilt,0deg)); transition:transform .35s ease,opacity .4s; -webkit-tap-highlight-color:transparent; }
+    .card:nth-child(1) { --tilt:-5deg; --lift:5px; }
+    .card:nth-child(2) { --tilt:0deg; --lift:-3px; }
+    .card:nth-child(3) { --tilt:5deg; --lift:5px; }
+    .card:hover:not(:disabled) { transform:translateY(-15px) rotate(0); }
+    .card:focus-visible { outline-offset:9px; border-radius:7px; }
+    .card-inner { display:block; position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+    .face { position:absolute; inset:0; display:flex; flex-direction:column; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:6px; overflow:hidden; }
+    .card-back { background:var(--blue); padding:19px; border:1px solid #2346e4; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; color:#ffffffb8; font-size:8px; letter-spacing:1.2px; }
+    .card-top b { font-size:12px; font-weight:500; color:white; letter-spacing:0; }
+    .mystery { display:grid; place-items:center; flex:1; font-size:150px; line-height:1; font-weight:500; font-family:"Helvetica Neue",Arial,sans-serif; color:transparent; -webkit-text-stroke:1px #f0f2ff; transform:rotate(-10deg); padding-bottom:7px; }
+    .card-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid #ffffff42; font-size:9px; letter-spacing:1px; }
+    .card-bottom span:last-child { font-size:17px; line-height:12px; }
+    .card-front { transform:rotateY(180deg); color:var(--ink); background:#fff; border:1px solid #c7cdc0; padding:22px; }
+    .card-front:before { content:""; height:4px; width:27px; background:var(--blue); margin-bottom:20px; }
+    .drink-kicker { font-size:8px; color:#7b8174; letter-spacing:1px; }
+    .drink-name { margin-top:18px; font-size:29px; line-height:1.28; font-weight:650; letter-spacing:-1px; }
+    .drink-english { margin-top:7px; font-size:8px; line-height:1.4; letter-spacing:1px; color:#7b8174; }
+    .drink-flavor { margin-top:20px; color:var(--blue); font-size:11px; letter-spacing:.5px; }
+    .drink-ingredients { margin-top:auto; padding-top:17px; border-top:1px solid #e2e5dd; color:#7b8174; font-size:9px; line-height:1.8; letter-spacing:.2px; }
+    .has-choice .card { cursor:default; }
+    .has-choice .card:not(.selected) { opacity:.17; transform:scale(.96) rotate(var(--tilt)); }
+    .has-choice .card.selected { transform:translateY(-5px) rotate(0); }
+    .selected .card-inner { transform:rotateY(180deg); }
+    .menu-actions { margin-top:43px; }
+    .again { padding:10px 0 8px; border:0; border-bottom:1px solid #aeb5a7; background:none; color:#5e6557; font-size:11px; letter-spacing:1px; cursor:pointer; }
+    .again:hover { color:var(--blue); border-color:var(--blue); }
+    .again svg { vertical-align:-2px; margin-left:9px; width:12px; height:12px; }
+    .footer { position:absolute; left:6%; right:6%; bottom:30px; display:flex; align-items:center; justify-content:space-between; font-size:8px; letter-spacing:1.5px; color:#7b8174; }
+    .footer span:last-child { font-size:9px; letter-spacing:1px; }
+    .sr-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    @keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @media(min-width:1450px) { .evening { height:850px; } .entrance { top:184px; max-width:850px; } .entry-trigger .question { font-size:128px; } .blind-menu { top:160px; } }
+    @media(max-width:900px) { .evening { height:750px; } .entrance { top:173px; } .entry-trigger .question { font-size:clamp(76px,12.4vw,108px); letter-spacing:-5px; } .entry-arrow { width:82px; height:82px; } .entry-arrow svg { width:34px; height:34px; } .entry-action { gap:15px; } .cards { gap:20px; max-width:650px; } .card { height:270px; } .card-front { padding:19px; } .drink-name { font-size:26px; } .blind-menu { top:128px; } .menu-actions { margin-top:36px; } }
+    @media(max-width:620px) { .evening { height:720px; } .masthead { top:26px; left:7%; right:7%; } .brand strong { font-size:22px; } .brand span { font-size:6px; padding-left:11px; } .edition { font-size:7px; letter-spacing:.8px; } .entrance { top:173px; } .eyebrow { font-size:8px; letter-spacing:1.5px; margin-bottom:28px; } .entry-trigger .question { font-size:clamp(65px,12.8vw,82px); letter-spacing:-5px; } .entry-trigger { gap:4px; } .entry-action { padding-bottom:6px; gap:12px; } .entry-action>span:last-child { display:none; } .entry-arrow { width:56px; height:56px; } .entry-arrow svg { width:27px; height:27px; } .entry-note { margin-top:30px; margin-left:1px; font-size:11px; letter-spacing:1px; } .entry-baseline { margin-top:42px; } .blind-menu { top:151px; left:6%; right:6%; } .blind-menu h2 { font-size:30px; } .menu-note { font-size:10px; letter-spacing:.6px; } .cards { gap:12px; margin-top:49px; } .card { height:225px; } .card-back { padding:12px; } .card-top { font-size:6px; letter-spacing:0; } .card-top b { font-size:10px; } .card-top>span { display:none; } .mystery { font-size:110px; } .card-bottom { font-size:8px; letter-spacing:0; } .card-bottom span:last-child { font-size:14px; } .menu-actions { margin-top:37px; } .has-choice .cards { grid-template-columns:minmax(0,250px); justify-content:center; margin-top:28px; } .has-choice .card { height:290px; } .has-choice .card:not(.selected) { display:none; } .has-choice .card-front { padding:24px; } .drink-name { font-size:31px; } .drink-flavor { font-size:12px; } .drink-ingredients { font-size:10px; } .has-choice .menu-actions { margin-top:19px; } .has-choice .blind-menu { top:123px; } .footer { left:7%; right:7%; bottom:26px; font-size:6px; letter-spacing:.8px; } .footer span:last-child { font-size:8px; letter-spacing:.6px; } }
+    @media(max-width:370px) { .entry-trigger .question { font-size:clamp(54px,16.5vw,61px); letter-spacing:-4px; } .entry-arrow { width:45px; height:45px; } .entry-arrow svg { width:23px; } .card { height:205px; } .card-back { padding:9px; } .mystery { font-size:92px; } .card-bottom { font-size:7px; } .cards { gap:10px; } }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="evening" aria-label="微醺，今晚喝什么">
+    <header class="masthead">
+      <div class="brand"><strong>微醺</strong><span>AFTER<br>HOURS</span></div>
+      <span class="edition">好酒 · 一点未知</span>
+      <button class="back" type="button" hidden>← 回到入口</button>
+    </header>
+    <section class="entrance" aria-label="打开盲选酒单">
+      <p class="eyebrow">LEAVE IT TO CHANCE</p>
+      <h1 class="entry-title"><button class="entry-trigger" type="button" aria-label="今晚喝什么？打开盲选酒单" aria-expanded="false" aria-controls="blind-menu">
+        <span class="question"><span class="line">今晚</span><span class="line">喝什么<span class="question-mark">？</span></span></span>
+        <span class="entry-action" aria-hidden="true"><span class="entry-arrow"><svg viewBox="0 0 40 40" fill="none"><path d="M7 20h25M21 9l11 11-11 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></span><span>打开盲选酒单</span></span>
+      </button></h1>
+      <p class="entry-note">不用想，交给手气。</p>
+      <div class="entry-baseline" aria-hidden="true"></div>
+    </section>
+    <section class="blind-menu" id="blind-menu" aria-labelledby="menu-title" hidden>
+      <p class="eyebrow">THE BLIND LIST</p>
+      <h2 id="menu-title">凭感觉，选一杯。</h2>
+      <p class="menu-note">酒名先保密。选一张，再揭晓。</p>
+      <div class="cards" aria-label="三张盲选酒单"></div>
+      <div class="menu-actions"><button class="again" type="button"><span>换一组</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 5A5 5 0 1 0 13 9M12.5 1.5V5H9" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    </section>
+    <footer class="footer"><span>A LITTLE OFF THE CLOCK.</span><span>今晚，留一点意外。</span></footer>
+    <span class="sr-status" role="status" aria-live="polite"></span>
+  </main>
+  <script>
+    (() => {
+      const root = document.querySelector('.evening');
+      const entrance = document.querySelector('.entrance');
+      const trigger = document.querySelector('.entry-trigger');
+      const menu = document.querySelector('.blind-menu');
+      const cards = document.querySelector('.cards');
+      const back = document.querySelector('.back');
+      const edition = document.querySelector('.edition');
+      const again = document.querySelector('.again');
+      const heading = document.querySelector('#menu-title');
+      const note = document.querySelector('.menu-note');
+      const status = document.querySelector('[role="status"]');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const drinks = [
+        { id:'negroni', name:'内格罗尼', english:'NEGRONI', flavor:'苦甜 · 草本 · 柑橘', ingredients:'金酒 / 金巴利 / 甜味美思' },
+        { id:'old-fashioned', name:'古典', english:'OLD FASHIONED', flavor:'橡木 · 焦糖 · 醇厚', ingredients:'威士忌 / 糖 / 苦精' },
+        { id:'dry-martini', name:'干马天尼', english:'DRY MARTINI', flavor:'杜松 · 干爽 · 橄榄', ingredients:'金酒 / 干味美思 / 橄榄' },
+        { id:'gin-tonic', name:'金汤力', english:'GIN & TONIC', flavor:'清爽 · 微苦 · 气泡', ingredients:'金酒 / 汤力水 / 青柠' },
+        { id:'margarita', name:'玛格丽特', english:'MARGARITA', flavor:'青柠 · 微咸 · 柑橘', ingredients:'龙舌兰 / 青柠 / 橙酒' },
+        { id:'peach-oolong', name:'白桃乌龙', english:'PEACH & OOLONG', flavor:'白桃 · 茶香 · 零酒精', ingredients:'白桃 / 乌龙 / 苏打' }
+      ];
+      let dealt = [], chosen = false, lastId = null, focusTimer = null;
+
+      function pickDeck() {
+        const pool = drinks.filter(drink => drink.id !== lastId);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        return pool.slice(0, 3);
+      }
+
+      function deal(focus = false) {
+        clearTimeout(focusTimer);
+        dealt = pickDeck();
+        chosen = false;
+        root.classList.remove('has-choice');
+        heading.textContent = '凭感觉，选一杯。';
+        note.textContent = '酒名先保密。选一张，再揭晓。';
+        again.querySelector('span').textContent = '换一组';
+        cards.replaceChildren();
+        dealt.forEach((drink, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'card';
+          button.setAttribute('aria-label', `翻开第 ${index + 1} 张盲选酒单`);
+          button.innerHTML = `<span class="card-inner"><span class="face card-back" aria-hidden="true"><span class="card-top"><b>0${index + 1}</b><span>AFTER HOURS</span></span><span class="mystery">?</span><span class="card-bottom"><span>翻开这一杯</span><span>↗</span></span></span><span class="face card-front" aria-hidden="true"></span></span>`;
+          button.addEventListener('click', () => reveal(button, drink));
+          cards.append(button);
+        });
+        if (focus) cards.querySelector('button').focus({ preventScroll:true });
+      }
+
+      function reveal(button, drink) {
+        if (chosen) return;
+        chosen = true;
+        lastId = drink.id;
+        const front = button.querySelector('.card-front');
+        for (const [className, text] of [
+          ['drink-kicker','你今晚的一杯'],
+          ['drink-name',drink.name],
+          ['drink-english',drink.english],
+          ['drink-flavor',drink.flavor],
+          ['drink-ingredients',drink.ingredients]
+        ]) {
+          const span = document.createElement('span');
+          span.className = className;
+          span.textContent = text;
+          front.append(span);
+        }
+        front.removeAttribute('aria-hidden');
+        button.setAttribute('aria-label', `${drink.name}，${drink.flavor}。${drink.ingredients}`);
+        button.classList.add('selected');
+        root.classList.add('has-choice');
+        cards.querySelectorAll('button').forEach(card => { card.disabled = true; });
+        heading.textContent = '今晚，就这杯。';
+        note.textContent = '偶尔，把口味交给意外。';
+        again.querySelector('span').textContent = '再盲选一次';
+        status.textContent = `揭晓：${drink.name}。${drink.flavor}。配料：${drink.ingredients}。`;
+        focusTimer = setTimeout(() => again.focus({ preventScroll:true }), reduce.matches ? 0 : 720);
+      }
+
+      function enter() {
+        deal();
+        entrance.hidden = true;
+        edition.hidden = true;
+        menu.hidden = false;
+        back.hidden = false;
+        trigger.setAttribute('aria-expanded','true');
+        cards.querySelector('button').focus({ preventScroll:true });
+        status.textContent = '三张盲选酒单，选择一张揭晓。';
+      }
+
+      function reset() {
+        clearTimeout(focusTimer);
+        menu.hidden = true;
+        back.hidden = true;
+        entrance.hidden = false;
+        edition.hidden = false;
+        root.classList.remove('has-choice');
+        trigger.setAttribute('aria-expanded','false');
+        trigger.focus({ preventScroll:true });
+        status.textContent = '已回到入口。今晚喝什么？';
+      }
+
+      trigger.addEventListener('click', enter);
+      back.addEventListener('click', reset);
+      again.addEventListener('click', () => { deal(true); status.textContent = '已换好三张酒单，再选一张。'; });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) reset(); });
+      window.addEventListener('pagehide', () => clearTimeout(focusTimer));
+    })();
+  </script>
+</body>
+</html>
